@@ -39,7 +39,7 @@ func newProviderListener(
 			for _, item := range items {
 				if item.GetId() == id && item.GetDisabledReason() != "" {
 					return &azdext.LocalError{
-						Category: azdext.LocalErrorCategoryValidation, Code: azdext.AddItemUnavailableCode,
+						Category: azdext.LocalErrorCategoryValidation, Code: azdext.BetaAddItemUnavailableCode,
 						Message: item.GetDisabledReason(),
 					}
 				}
@@ -184,7 +184,7 @@ func addEmulator(
 	}
 	if _, exists := config[id]; exists {
 		return &azdext.LocalError{
-			Category: azdext.LocalErrorCategoryValidation, Code: azdext.AddItemUnavailableCode,
+			Category: azdext.LocalErrorCategoryValidation, Code: azdext.BetaAddItemUnavailableCode,
 			Message: definitions[index].DisplayName + " is already declared in the emulators layer.",
 		}
 	}
@@ -199,7 +199,7 @@ func addEmulator(
 		directory := strings.TrimSpace(answer.GetValue())
 		if !validContentDirectory(directory) {
 			return &azdext.LocalError{
-				Category: azdext.LocalErrorCategoryValidation, Code: azdext.AddItemUnavailableCode,
+				Category: azdext.LocalErrorCategoryValidation, Code: azdext.BetaAddItemUnavailableCode,
 				Message: "Enter a project-relative directory without parent traversal.",
 			}
 		}
